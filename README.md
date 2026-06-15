@@ -225,13 +225,13 @@ All scripts are intended to make the experimental flow reproducible:
 
 ## Citation
 
-If you use this artifact, please cite the associated paper:
+If you use this artifact, please cite the associated paper: 
 
 ```bibtex
 @inproceedings{huseynli2026spncomponents,
   author    = {Huseynli, Ali and Alizadeh, Jalal and Imamverdiyev, Yadigar},
   title     = {Good Components, Bad Cipher: Characterizing Security--Cost Interactions in Lightweight SPN Design},
-  booktitle = {Proceedings of UBMK},
+  booktitle = {},
   year      = {2026}
 }
 ```
