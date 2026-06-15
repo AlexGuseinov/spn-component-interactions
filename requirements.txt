@@ -1,0 +1,15 @@
+# =====================================================================
+# Phase 1 (spn_framework.py): NO external packages needed (stdlib only).
+# =====================================================================
+
+# ---- Phase 3 : MILP security analysis ----
+mip>=1.15          # bundles the free CBC solver; or use gurobipy if licensed
+# gurobipy         # faster for these models if you have an academic license
+
+# ---- Phase 5 : joint analysis & figures ----
+numpy>=1.24
+matplotlib>=3.7
+
+# ---- Phase 4 : hardware (NOT pip) ----
+# Yosys + ABC (open-source synthesis) + standard-cell .lib files:
+#   Nangate45, sky130, ASAP7  -- install separately (same as APPLEPIES flow)

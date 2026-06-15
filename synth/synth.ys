@@ -1,0 +1,28 @@
+# =====================================================================
+# synth.ys  --  single-design area / gate-equivalent with Yosys
+# =====================================================================
+# This is a TEMPLATE for one (round, library) run. For the full sweep over
+# all 20 rounds x 3 libraries use run_synth.py instead (it loops this flow
+# and writes results/cost/area_ge.csv).
+#
+# Usage (edit the two paths below, then):
+#     yosys synth.ys
+#
+# GE is then:  GE = <Chip area reported below> / <NAND2 cell area of lib>
+# =====================================================================
+
+# --- design under test (one generated round) ---
+read_verilog rtl/round_PRESENT_present_P.v
+hierarchy -top round_PRESENT_present_P
+
+# --- generic synthesis + flatten so S-boxes expand into gates ---
+synth -top round_PRESENT_present_P -flatten
+
+# --- technology mapping to your standard-cell library ---
+#     replace the path with your APPLEPIES liberty (Nangate45 / sky130 / ASAP7)
+dfflibmap -liberty libs/NangateOpenCellLibrary_typical.lib
+abc       -liberty libs/NangateOpenCellLibrary_typical.lib
+opt_clean
+
+# --- report mapped area (look for "Chip area for ... module") ---
+stat -liberty libs/NangateOpenCellLibrary_typical.lib
